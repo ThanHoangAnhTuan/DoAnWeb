@@ -4,8 +4,24 @@ import { Category } from '../models/Category';
 
 export const getCategories = async (page: number, limit: number) => {
   const offset = (page - 1) * limit;
-  const result = await pool.query('SELECT * FROM categories LIMIT $1 OFFSET $2', [limit, offset]);
-  return result.rows;
+
+  const [dataResult, countResult] = await Promise.all([
+    pool.query('SELECT * FROM categories LIMIT $1 OFFSET $2', [limit, offset]),
+    pool.query('SELECT COUNT(*) FROM categories'),
+  ]);
+
+  const total = parseInt(countResult.rows[0].count);
+  const totalPages = Math.ceil(total / limit);
+
+  return {
+    data: dataResult.rows,
+    pagination: {
+      page,
+      limit,
+      total,
+      totalPages,
+    },
+  };
 };
 
 export const getCategoryById = async (id: string) => {

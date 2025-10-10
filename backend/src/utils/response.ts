@@ -2,14 +2,27 @@
 import { Response } from 'express';
 import { statusCodes } from './statusCodes';
 
+interface PaginationInfo {
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+}
+
 interface ApiResponse<T> {
   success: boolean;
   data: T | null;
   message: string;
   code: number;
+  pagination?: PaginationInfo;
 }
 
-export const jsonResponse = <T>(res: Response, customCode: number, data: T | null) => {
+export const jsonResponse = <T>(
+  res: Response,
+  customCode: number,
+  data: T | null,
+  pagination?: PaginationInfo
+) => {
   const statusInfo = statusCodes[customCode];
 
   if (!statusInfo) {
@@ -28,6 +41,7 @@ export const jsonResponse = <T>(res: Response, customCode: number, data: T | nul
     data,
     message: statusInfo.message,
     code: customCode,
+    ...(pagination && { pagination }),
   };
 
   res.status(statusInfo.httpStatus).json(response);

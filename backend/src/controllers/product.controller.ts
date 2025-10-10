@@ -8,8 +8,8 @@ export const getProducts = async (req: Request, res: Response) => {
   const { page, limit } = getPagination(req);
 
   try {
-    const products = await productService.getProducts(page, limit);
-    jsonResponse(res, 20000, products);
+    const result = await productService.getProducts(page, limit);
+    jsonResponse(res, 20000, result.data, result.pagination);
   } catch (error) {
     jsonResponse(res, 50000, null);
   }
@@ -32,7 +32,10 @@ export const createProduct = async (req: Request, res: Response) => {
   try {
     const newProduct = await productService.createProduct(req.body);
     jsonResponse(res, 20100, newProduct);
-  } catch (error) {
+  } catch (error: any) {
+    if (error.message === 'Category not found') {
+      return jsonResponse(res, 40400, null);
+    }
     jsonResponse(res, 50000, null);
   }
 };
@@ -45,7 +48,10 @@ export const updateProduct = async (req: Request, res: Response) => {
       return jsonResponse(res, 40400, null);
     }
     jsonResponse(res, 20000, updatedProduct);
-  } catch (error) {
+  } catch (error: any) {
+    if (error.message === 'Category not found') {
+      return jsonResponse(res, 40400, null);
+    }
     jsonResponse(res, 50000, null);
   }
 };
@@ -55,8 +61,8 @@ export const getProductsByCategoryId = async (req: Request, res: Response) => {
   const { page, limit } = getPagination(req);
 
   try {
-    const products = await productService.getProductsByCategoryId(categoryId, page, limit);
-    jsonResponse(res, 20000, products);
+    const result = await productService.getProductsByCategoryId(categoryId, page, limit);
+    jsonResponse(res, 20000, result.data, result.pagination);
   } catch (error) {
     jsonResponse(res, 50000, null);
   }

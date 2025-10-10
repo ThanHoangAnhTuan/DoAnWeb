@@ -8,8 +8,8 @@ export const getCategories = async (req: Request, res: Response) => {
   const { page, limit } = getPagination(req);
 
   try {
-    const categories = await categoryService.getCategories(page, limit);
-    jsonResponse(res, 20000, categories);
+    const result = await categoryService.getCategories(page, limit);
+    jsonResponse(res, 20000, result.data, result.pagination);
   } catch (error) {
     jsonResponse(res, 50000, null);
   }
