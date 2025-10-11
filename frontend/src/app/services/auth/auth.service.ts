@@ -1,7 +1,6 @@
 import { Injectable, signal, computed } from '@angular/core';
 import { Observable, from } from 'rxjs';
 import {
-  SupabaseClient,
   User,
   Session,
   SignUpWithPasswordCredentials,
@@ -13,6 +12,7 @@ import {
   AuthError
 } from '@supabase/supabase-js';
 import { getSupabaseClient } from '../../config/supabase.config';
+import { UserRole, getRolePermissions } from '../../models/role.model';
 
 // Define custom metadata interface
 export interface UserMetadata {
@@ -31,6 +31,7 @@ export class AuthService {
   // Signal-based state management
   private readonly currentUserSignal = signal<User | null>(null);
   private readonly sessionSignal = signal<Session | null>(null);
+  private readonly initializationPromise: Promise<void>;
 
   // Public readonly signals
   readonly currentUser = this.currentUserSignal.asReadonly();
@@ -42,13 +43,26 @@ export class AuthService {
   readonly refreshToken = computed(() => this.session()?.refresh_token ?? null);
   readonly isEmailVerified = computed(() => this.currentUser()?.email_confirmed_at != null);
 
+  // Role-based computed signals
+  readonly userRole = computed(() => {
+    const user = this.currentUser();
+    if (!user) return null;
+    return (user.app_metadata?.['role'] as UserRole) ?? 'customer';
+  });
+
+  readonly rolePermissions = computed(() => {
+    const role = this.userRole();
+    if (!role) return null;
+    return getRolePermissions(role);
+  });
+
   constructor() {
-    // Initialize session
-    this.initializeAuth();
+    // Initialize session and store the promise
+    this.initializationPromise = this.initializeAuth();
 
     // Listen to auth state changes
     // Note: No cleanup needed - root services live for the entire app lifetime
-    this.supabase.auth.onAuthStateChange((event, session) => {
+    this.supabase.auth.onAuthStateChange((_event, session) => {
       this.sessionSignal.set(session);
       this.currentUserSignal.set(session?.user || null);
     });
@@ -56,17 +70,24 @@ export class AuthService {
 
   /**
    * Initialize authentication by checking for existing session
-   * Uses fire-and-forget pattern since we can't await in constructor
+   * Returns a promise that resolves when initialization is complete
    */
-  private initializeAuth(): void {
-    void this.supabase.auth.getSession().then(({ data: { session }, error }) => {
-      if (error) {
-        console.error('Failed to initialize auth session:', error);
-        return;
-      }
-      this.sessionSignal.set(session);
-      this.currentUserSignal.set(session?.user || null);
-    });
+  private async initializeAuth(): Promise<void> {
+    const { data: { session }, error } = await this.supabase.auth.getSession();
+    if (error) {
+      console.error('Failed to initialize auth session:', error);
+      return;
+    }
+    this.sessionSignal.set(session);
+    this.currentUserSignal.set(session?.user || null);
+  }
+
+  /**
+   * Wait for authentication to be initialized
+   * Should be called by guards before checking auth state
+   */
+  async waitForInitialization(): Promise<void> {
+    await this.initializationPromise;
   }
 
   /**

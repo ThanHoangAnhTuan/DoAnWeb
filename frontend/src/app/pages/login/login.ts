@@ -10,7 +10,7 @@ import { AuthService } from '../../services/auth/auth.service';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class Login {
-  private fb = new FormBuilder();
+  private fb = inject(FormBuilder);
   private authService = inject(AuthService);
   private router = inject(Router);
 
@@ -68,13 +68,13 @@ export class Login {
   signInWithGoogle() {
     this.errorMessage.set(null);
 
-    this.authService.signInWithOAuth('google').subscribe({
+    const authCallback = `${window.location.origin}/auth/callback`;
+
+    this.authService.signInWithOAuth('google', authCallback).subscribe({
       next: (response) => {
         if (response.error) {
           this.errorMessage.set(response.error.message || 'Google sign-in failed. Please try again.');
         }
-        // Note: The user will be redirected to Google's OAuth page
-        // After successful authentication, they'll be redirected back to the home page
       },
       error: (error) => {
         this.errorMessage.set(error.message || 'An unexpected error occurred with Google sign-in.');

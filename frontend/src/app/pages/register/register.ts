@@ -1,6 +1,6 @@
 import { Component, ChangeDetectionStrategy, signal, inject } from '@angular/core';
 import { ReactiveFormsModule, FormBuilder, Validators, AbstractControl } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth/auth.service';
 
 @Component({
@@ -10,7 +10,7 @@ import { AuthService } from '../../services/auth/auth.service';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class Register {
-  private fb = new FormBuilder();
+  private fb = inject(FormBuilder);
   private authService = inject(AuthService);
 
   showPassword = signal(false);
@@ -79,7 +79,7 @@ export class Register {
       email,
       password,
       options: {
-        emailRedirectTo: "http://localhost:4200/login",
+        emailRedirectTo: `${window.location.origin}/login`,
         data: {
           displayName: fullName
         }
