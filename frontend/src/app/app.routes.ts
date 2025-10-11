@@ -39,7 +39,22 @@ export const routes: Routes = [
     path: 'admin',
     canActivate: [authGuard, roleGuard],
     data: { roles: ['admin'] },
-    loadComponent: () => import('./pages/admin/admin').then(m => m.Admin)
+    loadComponent: () => import('./pages/admin/admin').then(m => m.Admin),
+    children: [
+      {
+        path: '',
+        redirectTo: 'products',
+        pathMatch: 'full'
+      },
+      {
+        path: 'products',
+        loadComponent: () => import('./pages/admin/products/products').then(m => m.Products)
+      },
+      {
+        path: 'categories',
+        loadComponent: () => import('./pages/admin/categories/categories').then(m => m.Categories)
+      }
+    ]
   },
   {
     path: '**',

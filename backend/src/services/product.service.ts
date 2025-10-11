@@ -2,6 +2,18 @@
 import pool from '../config/db';
 import { Product } from '../models/Product';
 
+// Helper function to transform database fields to camelCase
+const transformProduct = (dbProduct: any): Product => {
+  if (!dbProduct) return dbProduct;
+
+  const { category_id, price, ...rest } = dbProduct;
+  return {
+    ...rest,
+    categoryId: category_id,
+    price: parseFloat(price),
+  };
+};
+
 export const getProducts = async (page: number, limit: number) => {
   const offset = (page - 1) * limit;
 
@@ -14,7 +26,7 @@ export const getProducts = async (page: number, limit: number) => {
   const totalPages = Math.ceil(total / limit);
 
   return {
-    data: dataResult.rows,
+    data: dataResult.rows.map(transformProduct),
     pagination: {
       page,
       limit,
@@ -26,7 +38,7 @@ export const getProducts = async (page: number, limit: number) => {
 
 export const getProductById = async (id: string) => {
   const result = await pool.query('SELECT * FROM products WHERE id = $1', [id]);
-  return result.rows[0];
+  return transformProduct(result.rows[0]);
 };
 
 export const createProduct = async (product: Product) => {
@@ -42,7 +54,7 @@ export const createProduct = async (product: Product) => {
     'INSERT INTO products (name, price, description, category_id, stock) VALUES ($1, $2, $3, $4, $5) RETURNING *',
     [name, price, description, categoryId, stock]
   );
-  return result.rows[0];
+  return transformProduct(result.rows[0]);
 };
 
 export const updateProduct = async (id: string, product: Partial<Product>) => {
@@ -86,7 +98,7 @@ export const updateProduct = async (id: string, product: Partial<Product>) => {
   };
 
   const result = await pool.query(query);
-  return result.rows[0];
+  return transformProduct(result.rows[0]);
 };
 
 export const getProductsByCategoryId = async (categoryId: string, page: number, limit: number) => {
@@ -101,7 +113,7 @@ export const getProductsByCategoryId = async (categoryId: string, page: number, 
   const totalPages = Math.ceil(total / limit);
 
   return {
-    data: dataResult.rows,
+    data: dataResult.rows.map(transformProduct),
     pagination: {
       page,
       limit,
