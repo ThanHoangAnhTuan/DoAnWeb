@@ -68,7 +68,7 @@ export class Login {
   signInWithGoogle() {
     this.errorMessage.set(null);
 
-    this.authService.signInWithOAuth('google', 'http://localhost:4200/home').subscribe({
+    this.authService.signInWithOAuth('google').subscribe({
       next: (response) => {
         if (response.error) {
           this.errorMessage.set(response.error.message || 'Google sign-in failed. Please try again.');
