@@ -12,7 +12,6 @@ import { AuthService } from '../../services/auth/auth.service';
 export class Register {
   private fb = new FormBuilder();
   private authService = inject(AuthService);
-  private router = inject(Router);
 
   showPassword = signal(false);
   showConfirmPassword = signal(false);
@@ -87,8 +86,6 @@ export class Register {
       }
     }).subscribe({
       next: (response) => {
-        console.log("response: ", response);
-        
         this.isLoading.set(false);
 
         if (response.error) {
@@ -100,12 +97,33 @@ export class Register {
           // Registration successful - show email confirmation message
           this.successMessage.set('Registration successful! Please check your email to confirm your account.');
           // Reset the form
-          // this.registerForm.reset();
+          this.registerForm.reset();
         }
       },
       error: (error) => {
         this.isLoading.set(false);
         this.errorMessage.set(error.message || 'An unexpected error occurred. Please try again.');
+      }
+    });
+  }
+
+  /**
+   * Sign in with Google OAuth
+   */
+  signInWithGoogle() {
+    this.errorMessage.set(null);
+    this.successMessage.set(null);
+
+    this.authService.signInWithOAuth('google').subscribe({
+      next: (response) => {
+        if (response.error) {
+          this.errorMessage.set(response.error.message || 'Google sign-in failed. Please try again.');
+        }
+        // Note: The user will be redirected to Google's OAuth page
+        // After successful authentication, they'll be redirected back to the specified URL
+      },
+      error: (error) => {
+        this.errorMessage.set(error.message || 'An unexpected error occurred with Google sign-in.');
       }
     });
   }
