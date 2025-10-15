@@ -1,0 +1,130 @@
+<div class="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50 flex items-center justify-center p-4">
+  @if (loading()) {
+    <div class="text-center">
+      <div class="animate-spin rounded-full h-16 w-16 border-4 border-gray-200 border-t-indigo-600 mx-auto"></div>
+      <p class="mt-4 text-gray-600">Checking payment status...</p>
+    </div>
+  } @else {
+    <div class="max-w-md w-full">
+      <!-- Success Card -->
+      @if (paymentStatus() === 'paid' || paymentStatus() === 'pending') {
+        <div class="bg-white rounded-3xl shadow-2xl p-8 text-center">
+          <!-- Success Icon -->
+          <div class="mx-auto w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mb-6">
+            <svg class="w-10 h-10 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+            </svg>
+          </div>
+
+          <h1 class="text-3xl font-bold text-gray-900 mb-3">Order Placed Successfully!</h1>
+
+          @if (orderId()) {
+            <p class="text-gray-600 mb-2">Order ID: <span class="font-semibold text-indigo-600">#{{ orderId() }}</span></p>
+          }
+
+          @if (paymentStatus() === 'paid') {
+            <div class="inline-flex items-center gap-2 px-4 py-2 bg-green-50 text-green-700 rounded-full text-sm font-semibold mb-6">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+              </svg>
+              Payment Confirmed
+            </div>
+          } @else if (paymentStatus() === 'pending') {
+            <div class="inline-flex items-center gap-2 px-4 py-2 bg-yellow-50 text-yellow-700 rounded-full text-sm font-semibold mb-6">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+              </svg>
+              Payment Pending
+            </div>
+          }
+
+          <p class="text-gray-600 mb-8 leading-relaxed">
+            Thank you for your order! We've received your order and will start processing it soon.
+            You'll receive a confirmation email shortly.
+          </p>
+
+          <!-- Order Details -->
+          <div class="bg-gray-50 rounded-xl p-6 mb-8 text-left">
+            <h3 class="font-semibold text-gray-900 mb-3">What's Next?</h3>
+            <ul class="space-y-2 text-sm text-gray-600">
+              <li class="flex items-start gap-2">
+                <svg class="w-5 h-5 text-indigo-600 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                <span>Order confirmation email sent</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <svg class="w-5 h-5 text-indigo-600 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                <span>We'll prepare your order for shipping</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <svg class="w-5 h-5 text-indigo-600 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                <span>Delivery within 2-3 business days</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-col sm:flex-row gap-3">
+            <button
+              (click)="goToHome()"
+              class="flex-1 bg-indigo-600 text-white py-3 rounded-xl font-semibold hover:bg-indigo-700 transition-all duration-200 shadow-lg hover:shadow-xl">
+              Continue Shopping
+            </button>
+            <button
+              (click)="goToOrders()"
+              class="flex-1 bg-gray-100 text-gray-700 py-3 rounded-xl font-semibold hover:bg-gray-200 transition-all duration-200">
+              View Orders
+            </button>
+          </div>
+        </div>
+      }
+
+      <!-- Failed/Cancelled Card -->
+      @if (paymentStatus() === 'failed' || paymentStatus() === 'cancelled') {
+        <div class="bg-white rounded-3xl shadow-2xl p-8 text-center">
+          <!-- Error Icon -->
+          <div class="mx-auto w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mb-6">
+            <svg class="w-10 h-10 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </div>
+
+          <h1 class="text-3xl font-bold text-gray-900 mb-3">
+            @if (paymentStatus() === 'cancelled') {
+              Payment Cancelled
+            } @else {
+              Payment Failed
+            }
+          </h1>
+
+          <p class="text-gray-600 mb-8">
+            @if (paymentStatus() === 'cancelled') {
+              Your payment was cancelled. No charges were made to your account.
+            } @else {
+              We couldn't process your payment. Please try again or use a different payment method.
+            }
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-col sm:flex-row gap-3">
+            <button
+              (click)="goToHome()"
+              class="flex-1 bg-indigo-600 text-white py-3 rounded-xl font-semibold hover:bg-indigo-700 transition-all duration-200 shadow-lg hover:shadow-xl">
+              Try Again
+            </button>
+            <button
+              (click)="goToHome()"
+              class="flex-1 bg-gray-100 text-gray-700 py-3 rounded-xl font-semibold hover:bg-gray-200 transition-all duration-200">
+              Back to Home
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

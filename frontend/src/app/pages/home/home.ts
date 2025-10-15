@@ -180,39 +180,11 @@ export class Home implements OnInit {
     this.showCart.update(value => !value);
   }
 
-  async checkout() {
+  checkout() {
     if (this.cart().length === 0) return;
 
-    // Check if user is authenticated before checkout
-    if (!this.authService.isAuthenticated()) {
-      alert('Please log in to proceed with checkout');
-      this.router.navigate(['/login']);
-      return;
-    }
-
-    // Update stock for each product in cart
-    for (const item of this.cart()) {
-      const newStock = (item.product.stock ?? 0) - item.quantity;
-      if (newStock >= 0) {
-        this.productService.updateProduct(item.product.id!, {
-          stock: newStock
-        }).subscribe({
-          error: (error) => {
-            console.error('Error updating stock:', error);
-          }
-        });
-      }
-    }
-
-    // Clear cart
-    this.cart.set([]);
-    this.saveCartToStorage();
-
-    // Show success message
-    alert('Order placed successfully!');
-
-    // Reload products to get updated stock
-    await this.loadProducts();
+    // Navigate to checkout page
+    this.router.navigate(['/checkout']);
   }
 
   getCategoryName(categoryId: number): string {
