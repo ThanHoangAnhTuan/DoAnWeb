@@ -38,6 +38,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/order-success/order-success').then(m => m.OrderSuccess)
   },
   {
+    path: 'order-history',
+    canActivate: [authGuard],
+    loadComponent: () => import('./pages/order-history/order-history').then(m => m.OrderHistory)
+  },
+  {
     path: 'staff',
     canActivate: [authGuard, roleGuard],
     data: { roles: ['admin', 'staff'] },
