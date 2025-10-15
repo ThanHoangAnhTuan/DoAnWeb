@@ -49,6 +49,10 @@ export const routes: Routes = [
         pathMatch: 'full'
       },
       {
+        path: 'orders',
+        loadComponent: () => import('./pages/orders/orders').then(m => m.Orders)
+      },
+      {
         path: 'products',
         loadComponent: () => import('./pages/products/products').then(m => m.Products)
       },
@@ -80,7 +84,11 @@ export const routes: Routes = [
       {
         path: 'staff',
         loadComponent: () => import('./pages/admin/staff/staff').then(m => m.Staff)
-      }
+      },
+      {
+        path: 'orders',
+        loadComponent: () => import('./pages/orders/orders').then(m => m.Orders)
+      },
     ]
   },
   {
