@@ -3,14 +3,13 @@ import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { OrderService } from '../../services/order/order.service';
 import { OrderWithDetails } from '../../models/order.model';
-import { Navbar } from '../../components/navbar/navbar';
 
 type OrderStatus = 'pending' | 'processing' | 'shipping' | 'completed' | 'cancelled';
 type PaymentStatus = 'pending' | 'paid' | 'failed' | 'cancelled';
 
 @Component({
   selector: 'app-order-history',
-  imports: [CommonModule, Navbar],
+  imports: [CommonModule],
   templateUrl: './order-history.html',
   changeDetection: ChangeDetectionStrategy.OnPush
 })

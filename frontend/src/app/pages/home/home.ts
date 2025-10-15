@@ -7,11 +7,10 @@ import { CategoryService } from '../../services/category/category.service';
 import { CartService } from '../../services/cart/cart.service';
 import { Product } from '../../models/product.model';
 import { Category } from '../../models/category.model';
-import { Navbar } from '../../components/navbar/navbar';
 
 @Component({
   selector: 'app-home',
-  imports: [CommonModule, FormsModule, Navbar],
+  imports: [CommonModule, FormsModule],
   templateUrl: './home.html',
   changeDetection: ChangeDetectionStrategy.OnPush
 })

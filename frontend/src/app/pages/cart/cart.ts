@@ -3,11 +3,10 @@ import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { CartService } from '../../services/cart/cart.service';
 import { ProductService } from '../../services/product/product.service';
-import { Navbar } from '../../components/navbar/navbar';
 
 @Component({
   selector: 'app-cart',
-  imports: [CommonModule, Navbar],
+  imports: [CommonModule],
   templateUrl: './cart.html',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
