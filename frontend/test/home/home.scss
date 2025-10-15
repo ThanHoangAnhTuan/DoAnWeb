@@ -1,0 +1,1289 @@
+// Apple-inspired design system
+$apple-black: #1d1d1f;
+$apple-gray: #86868b;
+$apple-light-gray: #f5f5f7;
+$apple-blue: #0071e3;
+$apple-white: #ffffff;
+$apple-border: #d2d2d7;
+
+// Home container
+.home-container {
+  background: linear-gradient(to bottom right, #f9fafb, #dbeafe);
+  min-height: 100vh;
+}
+
+// Hero Section - Light style matching screenshot
+.hero-section {
+  background: transparent;
+  padding: 80px 0 120px;
+  position: relative;
+  overflow: hidden;
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .hero-title {
+    font-size: 56px;
+    font-weight: 700;
+    color: #4a5cdb;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+    margin-bottom: 24px;
+  }
+
+  .hero-description {
+    font-size: 20px;
+    font-weight: 400;
+    color: #6c757d;
+    letter-spacing: -0.2px;
+    line-height: 1.5;
+    max-width: 800px;
+    margin: 0 auto 48px;
+  }
+
+  // Search controls in hero
+  .search-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .search-input-wrapper {
+    position: relative;
+    flex: 1;
+    max-width: 500px;
+
+    .search-icon {
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #6c757d;
+      font-size: 18px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 14px 20px 14px 50px;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+      background-color: $apple-white;
+      font-size: 16px;
+      color: $apple-black;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+
+      &::placeholder {
+        color: #adb5bd;
+      }
+
+      &:focus {
+        outline: none;
+        border-color: #4a5cdb;
+        box-shadow: 0 0 0 3px rgba(74, 92, 219, 0.1);
+      }
+    }
+  }
+
+  .filter-select-wrapper {
+    position: relative;
+    min-width: 240px;
+
+    .filter-icon {
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #6c757d;
+      font-size: 15px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .dropdown-icon {
+      position: absolute;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #6c757d;
+      font-size: 12px;
+      pointer-events: none;
+      z-index: 1;
+      transition: transform 0.3s ease;
+    }
+
+    .filter-select {
+      width: 100%;
+      padding: 14px 45px 14px 48px;
+      border: 1px solid #dee2e6;
+      border-radius: 10px;
+      background-color: $apple-white;
+      font-size: 15px;
+      color: $apple-black;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      appearance: none;
+      font-weight: 500;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+
+      &:focus {
+        outline: none;
+        border-color: #4a5cdb;
+        box-shadow: 0 0 0 4px rgba(74, 92, 219, 0.15), 0 2px 8px rgba(0, 0, 0, 0.06);
+      }
+
+      &:hover {
+        background-color: #f8f9fa;
+        border-color: #adb5bd;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      }
+
+      option {
+        padding: 16px 20px;
+        background-color: white;
+        color: $apple-black;
+        font-size: 15px;
+        font-weight: 500;
+        transition: background-color 0.2s ease;
+        border-radius: 6px;
+        margin: 4px;
+
+        &:hover {
+          background-color: #f5f5f7;
+          color: #4a5cdb;
+        }
+
+        &:checked {
+          background-color: #4a5cdb;
+          color: white;
+          font-weight: 600;
+        }
+
+        &:active {
+          background-color: #e8ecff;
+        }
+      }
+    }
+
+    &:hover .dropdown-icon {
+      transform: translateY(-50%) scale(1.1);
+    }
+  }
+}
+
+// Controls Section (removed - now in hero)
+.controls-section {
+  display: none;
+}
+
+.search-wrapper {
+  flex: 1;
+  position: relative;
+
+  .search-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: $apple-gray;
+    font-size: 18px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 12px 16px 12px 48px;
+    border: none;
+    border-radius: 980px;
+    background-color: $apple-light-gray;
+    font-size: 17px;
+    color: $apple-black;
+    transition: all 0.3s ease;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', sans-serif;
+
+    &::placeholder {
+      color: $apple-gray;
+    }
+
+    &:focus {
+      outline: none;
+      background-color: #ffffff;
+      box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.1);
+    }
+  }
+}
+
+.category-select-wrapper {
+  position: relative;
+  min-width: 180px;
+
+  .search-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: $apple-gray;
+    font-size: 16px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .category-select {
+    width: 100%;
+    padding: 12px 16px 12px 44px;
+    border: none;
+    border-radius: 980px;
+    background-color: $apple-light-gray;
+    font-size: 15px;
+    color: $apple-black;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%2386868b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', sans-serif;
+
+    &:focus {
+      outline: none;
+      background-color: #ffffff;
+      box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.1);
+    }
+
+    option {
+      padding: 12px;
+      background-color: white;
+      color: $apple-black;
+    }
+  }
+}
+
+.cart-button {
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background-color: $apple-black;
+  color: $apple-white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  font-size: 20px;
+
+  &:hover {
+    background-color: #2d2d2f;
+    transform: scale(1.05);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  .cart-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background-color: #0071e3;
+    color: white;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+  }
+}
+
+// Loading Section
+.loading-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}
+
+.apple-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid $apple-light-gray;
+  border-top-color: $apple-black;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// Products Header
+.products-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 auto 40px;
+  max-width: 1200px;
+  padding: 0 20px;
+}
+
+.section-title {
+  font-size: 28px;
+  font-weight: 600;
+  color: $apple-black;
+  letter-spacing: 0.007em;
+  margin: 0;
+}
+
+.products-count {
+  font-size: 14px;
+  color: $apple-gray;
+  font-weight: 400;
+}
+
+// Products Grid - Apple Store style
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+}
+
+.product-card {
+  background: $apple-white;
+  border-radius: 18px;
+  overflow: hidden;
+  transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  cursor: pointer;
+  border: 1px solid $apple-border;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.product-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  background: $apple-light-gray;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+
+  .product-card:hover & {
+    transform: scale(1.05);
+  }
+}
+
+.product-image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f5f5f7 0%, #e8e8ed 100%);
+
+  i {
+    font-size: 64px;
+    color: $apple-gray;
+  }
+}
+
+// Category Badge on product image
+.category-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+
+  // Category-specific colors
+  &[data-category="macbook"] {
+    background: rgba(227, 242, 253, 0.95);
+    color: #1976d2;
+  }
+
+  &[data-category="iphone"] {
+    background: rgba(232, 245, 233, 0.95);
+    color: #388e3c;
+  }
+
+  &[data-category="ipad"] {
+    background: rgba(243, 229, 245, 0.95);
+    color: #7b1fa2;
+  }
+
+  &[data-category="apple-watch"] {
+    background: rgba(252, 228, 236, 0.95);
+    color: #c2185b;
+  }
+
+  &[data-category="airpods"] {
+    background: rgba(255, 253, 231, 0.95);
+    color: #f57f17;
+  }
+
+  &[data-category="mac"] {
+    background: rgba(245, 245, 245, 0.95);
+    color: #616161;
+  }
+
+  &[data-category="accessories"] {
+    background: rgba(224, 242, 241, 0.95);
+    color: #00796b;
+  }
+
+  // Default fallback
+  &[data-category="default"] {
+    background: rgba(245, 245, 247, 0.95);
+    color: $apple-gray;
+  }
+}
+
+.product-info {
+  padding: 20px 24px 24px;
+}
+
+.product-category {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #bf4800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+
+.product-name {
+  font-size: 21px;
+  font-weight: 600;
+  color: $apple-black;
+  letter-spacing: 0.011em;
+  line-height: 1.19048;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+
+  &:hover {
+    color: $apple-blue;
+  }
+}
+
+.product-description {
+  font-size: 14px;
+  color: $apple-gray;
+  line-height: 1.42857;
+  margin-bottom: 16px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// Star Rating
+.star-rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 16px;
+
+  i.bi-star-fill {
+    color: #fbbf24;
+    font-size: 14px;
+  }
+
+  .rating-text {
+    margin-left: 8px;
+    font-size: 13px;
+    color: #6c757d;
+    font-weight: 500;
+  }
+}
+
+// Product Price Section
+.product-price-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.product-price {
+  font-size: 21px;
+  font-weight: 600;
+  color: $apple-black;
+  letter-spacing: -0.022em;
+}
+
+.stock-badge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 6px;
+
+  &.in-stock {
+    color: #34a853;
+    background-color: rgba(52, 168, 83, 0.1);
+  }
+
+  &.out-of-stock {
+    color: #ea4335;
+    background-color: rgba(234, 67, 53, 0.1);
+  }
+}
+
+// Product Specifications
+.product-specs {
+  background: $apple-light-gray;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+
+  .specs-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: $apple-black;
+    margin: 0 0 8px 0;
+  }
+
+  .specs-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      font-size: 12px;
+      color: #6c757d;
+      line-height: 1.6;
+      margin-bottom: 4px;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+
+// Add to Cart Button
+.add-to-cart-button {
+  width: 100%;
+  background: #4a5cdb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  i {
+    font-size: 16px;
+  }
+
+  &:hover:not(:disabled) {
+    background: #3d4db8;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(74, 92, 219, 0.3);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    background: #e9ecef;
+    color: #6c757d;
+    cursor: not-allowed;
+  }
+}
+
+.product-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.product-pricing {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.buy-button {
+  background-color: $apple-blue;
+  color: white;
+  border: none;
+  border-radius: 980px;
+  padding: 8px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+
+  &:hover:not(:disabled) {
+    background-color: #0077ed;
+    transform: scale(1.05);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.95);
+  }
+
+  &:disabled {
+    background-color: $apple-light-gray;
+    color: $apple-gray;
+    cursor: not-allowed;
+  }
+}
+
+// Empty State
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 80px 20px;
+
+  i {
+    font-size: 64px;
+    color: $apple-gray;
+    margin-bottom: 16px;
+  }
+
+  p {
+    font-size: 21px;
+    font-weight: 600;
+    color: $apple-black;
+    margin-bottom: 8px;
+  }
+
+  span {
+    font-size: 14px;
+    color: $apple-gray;
+  }
+}
+
+// Cart Offcanvas - Apple Store Bag style
+.cart-offcanvas {
+  width: 420px !important;
+  background-color: $apple-white;
+
+  .offcanvas-header {
+    padding: 24px 24px 16px;
+    border-bottom: 1px solid $apple-border;
+  }
+
+  .offcanvas-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: $apple-black;
+    letter-spacing: 0.009em;
+  }
+
+  .btn-close {
+    opacity: 0.6;
+    transition: opacity 0.3s ease;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+
+  .offcanvas-body {
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.empty-cart {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px;
+
+  i {
+    font-size: 64px;
+    color: $apple-gray;
+    margin-bottom: 16px;
+  }
+
+  p {
+    font-size: 17px;
+    color: $apple-gray;
+  }
+}
+
+.cart-items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+}
+
+.cart-item {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  margin-bottom: 16px;
+  border: 1px solid $apple-border;
+  border-radius: 12px;
+  background: $apple-white;
+  transition: all 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.cart-item-image {
+  width: 100px;
+  height: 100px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: $apple-light-gray;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.cart-item-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $apple-light-gray;
+
+  i {
+    font-size: 32px;
+    color: $apple-gray;
+  }
+}
+
+.cart-item-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-item-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: $apple-black;
+  margin-bottom: 4px;
+}
+
+.cart-item-category {
+  font-size: 12px;
+  color: $apple-gray;
+  margin-bottom: 12px;
+}
+
+.cart-item-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: $apple-light-gray;
+  border-radius: 8px;
+  padding: 4px;
+}
+
+.quantity-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: $apple-black;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 14px;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.05);
+  }
+
+  &:active {
+    transform: scale(0.9);
+  }
+}
+
+.quantity-value {
+  font-size: 14px;
+  font-weight: 500;
+  color: $apple-black;
+  min-width: 24px;
+  text-align: center;
+}
+
+.cart-item-price {
+  font-size: 14px;
+  font-weight: 500;
+  color: $apple-black;
+}
+
+.remove-btn {
+  background: none;
+  border: none;
+  color: $apple-blue;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+  transition: opacity 0.2s ease;
+
+  &:hover {
+    opacity: 0.7;
+    text-decoration: underline;
+  }
+}
+
+.cart-summary {
+  padding: 24px;
+  border-top: 1px solid $apple-border;
+  background: $apple-light-gray;
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+
+  span {
+    font-size: 17px;
+    color: $apple-black;
+  }
+
+  .total-amount {
+    font-size: 24px;
+    font-weight: 600;
+  }
+}
+
+.checkout-button {
+  width: 100%;
+  background-color: $apple-blue;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 17px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 12px;
+
+  &:hover {
+    background-color: #0077ed;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(0, 113, 227, 0.3);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.shipping-note {
+  text-align: center;
+  font-size: 12px;
+  color: $apple-gray;
+  margin: 0;
+}
+
+// Product Modal - Apple style
+.product-modal {
+  .modal-content {
+    border: none;
+    border-radius: 18px;
+    overflow: hidden;
+    background: $apple-white;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  }
+
+  .close-modal {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+
+    i {
+      font-size: 14px;
+      color: $apple-black;
+    }
+
+    &:hover {
+      background: rgba(255, 255, 255, 1);
+      transform: scale(1.1);
+    }
+  }
+
+  .modal-body {
+    padding: 0;
+  }
+}
+
+.product-modal-content {
+  display: flex;
+  flex-direction: row;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+  }
+}
+
+.modal-product-image {
+  flex: 1;
+  min-height: 400px;
+  background: $apple-light-gray;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.modal-image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f5f5f7 0%, #e8e8ed 100%);
+
+  i {
+    font-size: 80px;
+    color: $apple-gray;
+  }
+}
+
+.modal-product-details {
+  flex: 1;
+  padding: 48px 40px;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-product-category {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #bf4800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+}
+
+.modal-product-name {
+  font-size: 32px;
+  font-weight: 600;
+  color: $apple-black;
+  letter-spacing: 0.004em;
+  line-height: 1.125;
+  margin-bottom: 12px;
+}
+
+.modal-product-price {
+  font-size: 17px;
+  color: $apple-black;
+  margin-bottom: 20px;
+}
+
+.modal-product-description {
+  font-size: 14px;
+  color: $apple-gray;
+  line-height: 1.57143;
+  margin-bottom: 24px;
+}
+
+.modal-product-info {
+  margin-bottom: 32px;
+}
+
+.availability {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  margin: 0;
+
+  &.in-stock {
+    color: #1d6f42;
+
+    i {
+      color: #1d6f42;
+    }
+  }
+
+  &.out-of-stock {
+    color: $apple-gray;
+
+    i {
+      color: $apple-gray;
+    }
+  }
+}
+
+.modal-buy-button {
+  width: 100%;
+  background-color: $apple-blue;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 17px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover:not(:disabled) {
+    background-color: #0077ed;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(0, 113, 227, 0.3);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    background-color: $apple-light-gray;
+    color: $apple-gray;
+    cursor: not-allowed;
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 60px 0 80px;
+
+    .hero-title {
+      font-size: 36px;
+      margin-bottom: 16px;
+    }
+
+    .hero-description {
+      font-size: 16px;
+      margin-bottom: 32px;
+    }
+
+    .search-controls {
+      flex-direction: column;
+      gap: 12px;
+      padding: 0 16px;
+    }
+
+    .search-input-wrapper {
+      max-width: 100%;
+    }
+
+    .filter-select-wrapper {
+      width: 100%;
+      min-width: auto;
+    }
+  }
+
+  .products-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .section-title {
+    font-size: 24px;
+  }
+
+  .products-count {
+    font-size: 13px;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+    padding-bottom: 60px;
+  }
+
+  .cart-offcanvas {
+    width: 100% !important;
+  }
+
+  .modal-product-details {
+    padding: 32px 24px;
+  }
+
+  .modal-product-name {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Features Section
+.features-section {
+  background: rgba(255, 255, 255, 0.5);
+  padding: 80px 20px 100px;
+  margin-top: 80px;
+  backdrop-filter: blur(10px);
+}
+
+.features-title {
+  font-size: 40px;
+  font-weight: 600;
+  color: $apple-black;
+  text-align: center;
+  letter-spacing: 0.004em;
+  margin-bottom: 64px;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.feature-card {
+  text-align: center;
+  padding: 32px 24px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 18px;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+  }
+}
+
+.feature-icon {
+  font-size: 56px;
+  margin-bottom: 24px;
+  line-height: 1;
+}
+
+.feature-title {
+  font-size: 21px;
+  font-weight: 600;
+  color: $apple-black;
+  margin-bottom: 12px;
+  letter-spacing: 0.011em;
+}
+
+.feature-description {
+  font-size: 14px;
+  color: $apple-gray;
+  line-height: 1.57143;
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+// Additional responsive adjustments
+@media (max-width: 768px) {
+  .features-section {
+    padding: 60px 20px 80px;
+    margin-top: 60px;
+  }
+
+  .features-title {
+    font-size: 32px;
+    margin-bottom: 48px;
+  }
+
+  .features-grid {
+    gap: 24px;
+  }
+
+  .feature-card {
+    padding: 24px 20px;
+  }
+
+  .feature-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+  }
+
+  .feature-title {
+    font-size: 19px;
+  }
+}

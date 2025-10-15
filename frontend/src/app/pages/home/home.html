@@ -1,1 +1,368 @@
-<p>home works!</p>
+<div class="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50">
+  <!-- Hero Section -->
+  <div class="bg-transparent py-20 pb-32">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center relative z-10">
+        <h1 class="text-5xl md:text-6xl font-bold text-indigo-600 tracking-tight mb-6">
+          Apple Store Vietnam
+        </h1>
+        <p class="text-xl text-gray-600 mb-12 max-w-3xl mx-auto">
+          Discover the complete collection of latest Apple products with cutting-edge technology and premium design
+        </p>
+
+        <!-- Search and Filter Controls -->
+        <div class="flex flex-col md:flex-row items-center justify-center gap-4 max-w-3xl mx-auto">
+          <!-- Search Input -->
+          <div class="relative flex-1 w-full">
+            <svg class="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <input
+              type="text"
+              [value]="searchQuery()"
+              (input)="searchQuery.set($any($event.target).value)"
+              placeholder="Search products..."
+              class="w-full pl-14 pr-4 py-3.5 bg-white border border-gray-200 rounded-lg text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all shadow-sm">
+          </div>
+
+          <!-- Category Filter -->
+          <div class="relative w-full md:w-60">
+            <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
+            </svg>
+            <select
+              [value]="selectedCategoryId()"
+              (change)="onCategoryChange(+$any($event.target).value)"
+              class="w-full pl-12 pr-10 py-3.5 bg-white border border-gray-200 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all appearance-none cursor-pointer font-medium shadow-sm">
+              <option [value]="0">All Products</option>
+              @for (category of categories(); track category.id) {
+                <option [value]="category.id">{{ category.name }}</option>
+              }
+            </select>
+            <svg class="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </div>
+
+          <!-- Cart Button -->
+          <button
+            (click)="toggleCart()"
+            class="relative bg-gray-900 text-white px-6 py-3.5 rounded-lg hover:bg-gray-800 transition-all duration-200 font-semibold shadow-lg">
+            <span class="flex items-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+              </svg>
+              Cart
+            </span>
+            @if (cartItemCount() > 0) {
+              <span class="absolute -top-2 -right-2 bg-indigo-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold">
+                {{ cartItemCount() }}
+              </span>
+            }
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Products Section -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+    <!-- Products Header -->
+    <div class="flex justify-between items-center mb-10">
+      <h2 class="text-3xl font-semibold text-gray-900">
+        {{ currentCategoryLabel() }}
+      </h2>
+      <span class="text-sm text-gray-500 font-medium">{{ filteredProducts().length }} products</span>
+    </div>
+
+    <!-- Loading State -->
+    @if (loading()) {
+      <div class="flex justify-center items-center py-32">
+        <div class="animate-spin rounded-full h-10 w-10 border-2 border-gray-200 border-t-gray-900"></div>
+        <p class="ml-4 text-sm text-gray-500">Loading products...</p>
+      </div>
+    } @else {
+      <!-- Products Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+        @for (product of filteredProducts(); track product.id) {
+          <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border border-gray-100">
+            <!-- Product Image -->
+            <div class="relative h-72 bg-gray-100 cursor-pointer group" (click)="viewProductDetails(product)">
+              @if (getImageUrl(product.imageUrl)) {
+                <img [src]="getImageUrl(product.imageUrl)!" [alt]="product.name" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              } @else {
+                <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-gray-100 to-gray-200">
+                  <svg class="w-16 h-16 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 2a8 8 0 100 16 8 8 0 000-16zM8.5 7a1.5 1.5 0 113 0 1.5 1.5 0 01-3 0zM10 13a6 6 0 01-4.5-2h9A6 6 0 0110 13z" clip-rule="evenodd"/>
+                  </svg>
+                </div>
+              }
+
+              <!-- Category Badge -->
+              <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm text-indigo-700 text-xs font-semibold px-3 py-1.5 rounded-full shadow-sm">
+                {{ getCategoryName(product.categoryId) }}
+              </span>
+            </div>
+
+            <!-- Product Info -->
+            <div class="p-5">
+              <h3 class="text-lg font-semibold text-gray-900 mb-2 cursor-pointer hover:text-indigo-600 transition-colors line-clamp-1" (click)="viewProductDetails(product)">
+                {{ product.name }}
+              </h3>
+              <p class="text-sm text-gray-600 mb-4 line-clamp-2">{{ product.description }}</p>
+
+              <!-- Star Rating -->
+              <div class="flex items-center gap-1 mb-4">
+                @for (star of [1,2,3,4,5]; track star) {
+                  <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                  </svg>
+                }
+                <span class="ml-2 text-xs text-gray-500 font-medium">(4.8)</span>
+              </div>
+
+              <!-- Price and Stock -->
+              <div class="flex justify-between items-center mb-4">
+                <span class="text-2xl font-bold text-gray-900">${{ product.price.toFixed(2) }}</span>
+                @if ((product.stock ?? 0) > 0) {
+                  <span class="text-xs font-semibold text-green-700 bg-green-100 px-3 py-1 rounded-full">In Stock</span>
+                } @else {
+                  <span class="text-xs font-semibold text-red-700 bg-red-100 px-3 py-1 rounded-full">Out of Stock</span>
+                }
+              </div>
+
+              <!-- Specifications -->
+              @if (product.description) {
+                <div class="bg-gray-50 rounded-lg p-3 mb-4">
+                  <p class="text-xs font-semibold text-gray-700 mb-1.5">Features:</p>
+                  <ul class="text-xs text-gray-600 space-y-0.5">
+                    <li>• Official Apple Product</li>
+                    <li>• 12 Month Warranty</li>
+                    <li>• Free Shipping</li>
+                  </ul>
+                </div>
+              }
+
+              <!-- Add to Cart Button -->
+              <button
+                (click)="addToCart(product)"
+                [disabled]="product.stock === 0"
+                class="w-full bg-indigo-600 text-white py-3 rounded-lg font-semibold hover:bg-indigo-700 disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed transition-all duration-200 flex items-center justify-center gap-2 shadow-sm hover:shadow-md">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                </svg>
+                @if (product.stock === 0) {
+                  Out of Stock
+                } @else {
+                  Add to Cart
+                }
+              </button>
+            </div>
+          </div>
+        } @empty {
+          <div class="col-span-full text-center py-32">
+            <svg class="mx-auto h-24 w-24 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <p class="mt-4 text-xl font-semibold text-gray-900">No products found</p>
+            <span class="text-sm text-gray-500">Try changing your search or filter</span>
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  <!-- Cart Sidebar -->
+  @if (showCart()) {
+    <div class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50" (click)="toggleCart()">
+      <div class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col" (click)="$event.stopPropagation()">
+        <!-- Cart Header -->
+        <div class="px-6 py-5 border-b border-gray-200 flex justify-between items-center">
+          <h2 class="text-2xl font-semibold text-gray-900">Shopping Bag</h2>
+          <button (click)="toggleCart()" class="text-gray-400 hover:text-gray-600 transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Cart Items -->
+        <div class="flex-1 overflow-y-auto px-6 py-6">
+          @if (cart().length === 0) {
+            <div class="flex flex-col items-center justify-center h-full text-center">
+              <svg class="w-20 h-20 text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+              </svg>
+              <p class="text-lg text-gray-500">Your bag is empty.</p>
+            </div>
+          } @else {
+            <div class="space-y-4">
+              @for (item of cart(); track item.product.id) {
+                <div class="flex gap-4 bg-white border border-gray-200 rounded-xl p-4 hover:shadow-md transition-shadow">
+                  <!-- Product Image -->
+                  <div class="w-24 h-24 flex-shrink-0 rounded-lg overflow-hidden bg-gray-100">
+                    @if (getImageUrl(item.product.imageUrl)) {
+                      <img [src]="getImageUrl(item.product.imageUrl)!" [alt]="item.product.name" class="w-full h-full object-cover">
+                    } @else {
+                      <div class="w-full h-full flex items-center justify-center bg-gray-200">
+                        <svg class="w-8 h-8 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                          <path fill-rule="evenodd" d="M10 2a8 8 0 100 16 8 8 0 000-16zM8.5 7a1.5 1.5 0 113 0 1.5 1.5 0 01-3 0zM10 13a6 6 0 01-4.5-2h9A6 6 0 0110 13z" clip-rule="evenodd"/>
+                        </svg>
+                      </div>
+                    }
+                  </div>
+
+                  <!-- Product Details -->
+                  <div class="flex-1 flex flex-col">
+                    <h3 class="text-sm font-semibold text-gray-900 mb-1">{{ item.product.name }}</h3>
+                    <p class="text-xs text-gray-500 mb-3">{{ getCategoryName(item.product.categoryId) }}</p>
+
+                    <!-- Quantity Controls -->
+                    <div class="flex justify-between items-center">
+                      <div class="flex items-center gap-2 bg-gray-100 rounded-lg px-2 py-1">
+                        <button
+                          (click)="updateQuantity(item.product.id!, item.quantity - 1)"
+                          class="w-7 h-7 flex items-center justify-center text-gray-600 hover:bg-gray-200 rounded transition-colors">
+                          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"/>
+                          </svg>
+                        </button>
+                        <span class="text-sm font-medium text-gray-900 min-w-[24px] text-center">{{ item.quantity }}</span>
+                        <button
+                          (click)="updateQuantity(item.product.id!, item.quantity + 1)"
+                          class="w-7 h-7 flex items-center justify-center text-gray-600 hover:bg-gray-200 rounded transition-colors">
+                          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                          </svg>
+                        </button>
+                      </div>
+                      <span class="text-sm font-semibold text-gray-900">${{ (item.product.price * item.quantity).toFixed(2) }}</span>
+                    </div>
+
+                    <!-- Remove Button -->
+                    <button
+                      (click)="removeFromCart(item.product.id!)"
+                      class="text-xs text-indigo-600 hover:text-indigo-800 font-medium mt-2 text-left transition-colors">
+                      Remove
+                    </button>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+        </div>
+
+        <!-- Cart Summary -->
+        @if (cart().length > 0) {
+          <div class="px-6 py-5 border-t border-gray-200 bg-gray-50">
+            <div class="flex justify-between items-center mb-4">
+              <span class="text-lg text-gray-700">Subtotal</span>
+              <span class="text-2xl font-bold text-gray-900">${{ cartTotal().toFixed(2) }}</span>
+            </div>
+            <button
+              (click)="checkout()"
+              class="w-full bg-indigo-600 text-white py-4 rounded-xl font-semibold hover:bg-indigo-700 transition-all duration-200 shadow-lg hover:shadow-xl mb-3">
+              Check Out
+            </button>
+            <p class="text-xs text-center text-gray-500">Free shipping on all orders</p>
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  <!-- Product Details Modal -->
+  @if (selectedProduct()) {
+    <div class="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4" (click)="closeProductDetails()">
+      <div class="bg-white rounded-3xl shadow-2xl max-w-4xl w-full mx-4 overflow-hidden" (click)="$event.stopPropagation()">
+        <button
+          (click)="closeProductDetails()"
+          class="absolute top-4 right-4 w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white transition-colors z-10">
+          <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+
+        <div class="flex flex-col md:flex-row">
+          <!-- Product Image -->
+          <div class="md:w-1/2 h-96 md:h-auto bg-gray-100 flex items-center justify-center">
+            @if (getImageUrl(selectedProduct()!.imageUrl)) {
+              <img [src]="getImageUrl(selectedProduct()!.imageUrl)!" [alt]="selectedProduct()!.name" class="w-full h-full object-cover">
+            } @else {
+              <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-gray-100 to-gray-200">
+                <svg class="w-24 h-24 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 2a8 8 0 100 16 8 8 0 000-16zM8.5 7a1.5 1.5 0 113 0 1.5 1.5 0 01-3 0zM10 13a6 6 0 01-4.5-2h9A6 6 0 0110 13z" clip-rule="evenodd"/>
+                </svg>
+              </div>
+            }
+          </div>
+
+          <!-- Product Details -->
+          <div class="md:w-1/2 p-8 flex flex-col">
+            <span class="text-xs font-semibold text-indigo-600 uppercase tracking-wider mb-3">
+              {{ getCategoryName(selectedProduct()!.categoryId) }}
+            </span>
+            <h2 class="text-3xl font-bold text-gray-900 mb-3">{{ selectedProduct()!.name }}</h2>
+            <p class="text-xl font-semibold text-gray-900 mb-5">${{ selectedProduct()!.price.toFixed(2) }}</p>
+            <p class="text-sm text-gray-600 mb-6 leading-relaxed">{{ selectedProduct()!.description }}</p>
+
+            <!-- Availability -->
+            <div class="mb-8">
+              @if ((selectedProduct()!.stock ?? 0) > 0) {
+                <p class="flex items-center gap-2 text-sm font-medium text-green-700">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                  </svg>
+                  In Stock
+                </p>
+              } @else {
+                <p class="flex items-center gap-2 text-sm font-medium text-red-700">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
+                  </svg>
+                  Out of Stock
+                </p>
+              }
+            </div>
+
+            <!-- Add to Bag Button -->
+            <button
+              (click)="addToCart(selectedProduct()!); closeProductDetails()"
+              [disabled]="selectedProduct()!.stock === 0"
+              class="w-full bg-indigo-600 text-white py-4 rounded-xl font-semibold hover:bg-indigo-700 disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed transition-all duration-200 shadow-lg hover:shadow-xl">
+              @if (selectedProduct()!.stock === 0) {
+                Notify Me
+              } @else {
+                Add to Bag
+              }
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Features Section -->
+  <section class="bg-white/50 backdrop-blur-sm py-20 mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-4xl font-bold text-center text-gray-900 mb-16">Why Choose Apple Store?</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+        <div class="text-center p-8 bg-white/60 backdrop-blur-sm rounded-2xl hover:bg-white/90 hover:-translate-y-2 transition-all duration-300 hover:shadow-xl">
+          <div class="text-6xl mb-6">🚚</div>
+          <h3 class="text-xl font-semibold text-gray-900 mb-3">Free Delivery</h3>
+          <p class="text-sm text-gray-600 leading-relaxed">Free shipping on all orders. Fast and reliable delivery to your doorstep.</p>
+        </div>
+        <div class="text-center p-8 bg-white/60 backdrop-blur-sm rounded-2xl hover:bg-white/90 hover:-translate-y-2 transition-all duration-300 hover:shadow-xl">
+          <div class="text-6xl mb-6">🛡️</div>
+          <h3 class="text-xl font-semibold text-gray-900 mb-3">Official Warranty</h3>
+          <p class="text-sm text-gray-600 leading-relaxed">Genuine Apple warranty with 24/7 support service for all products.</p>
+        </div>
+        <div class="text-center p-8 bg-white/60 backdrop-blur-sm rounded-2xl hover:bg-white/90 hover:-translate-y-2 transition-all duration-300 hover:shadow-xl">
+          <div class="text-6xl mb-6">💳</div>
+          <h3 class="text-xl font-semibold text-gray-900 mb-3">Flexible Payment</h3>
+          <p class="text-sm text-gray-600 leading-relaxed">Support 0% interest installments and multiple payment methods.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

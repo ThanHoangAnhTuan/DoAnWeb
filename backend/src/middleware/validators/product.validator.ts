@@ -31,6 +31,11 @@ export const validateCreateProduct = [
     .withMessage('Stock is required')
     .isInt({ min: 0 })
     .withMessage('Stock must be a non-negative integer'),
+  body('imageUrl')
+    .optional()
+    .trim()
+    .isLength({ max: 255 })
+    .withMessage('Image filename must not exceed 255 characters'),
   handleValidationErrors,
 ];
 
@@ -64,6 +69,11 @@ export const validateUpdateProduct = [
     .optional()
     .isInt({ min: 0 })
     .withMessage('Stock must be a non-negative integer'),
+  body('imageUrl')
+    .optional()
+    .trim()
+    .isLength({ max: 255 })
+    .withMessage('Image filename must not exceed 255 characters'),
   handleValidationErrors,
 ];
 

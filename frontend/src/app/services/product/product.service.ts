@@ -1,15 +1,18 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, from } from 'rxjs';
 import { Product, ProductResponse } from '../../models/product.model';
 import { environment } from '../../../environments/environment';
+import { getSupabaseClient } from '../../config/supabase.config';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ProductService {
   private readonly http = inject(HttpClient);
+  private readonly supabase = getSupabaseClient();
   private readonly apiUrl = `${environment.apiUrl}/products`;
+  private readonly bucketName = 'products'; // Supabase storage bucket name
 
   /**
    * Get all products with pagination
@@ -69,5 +72,85 @@ export class ProductService {
    */
   deleteProduct(id: number): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  }
+
+  /**
+   * Upload product image to Supabase Storage
+   * @param file - Image file to upload
+   * @param productId - Optional product ID for file naming
+   * @returns Observable with the filename of the uploaded image
+   */
+  uploadProductImage(file: File, productId?: number): Observable<string> {
+    return from(
+      (async () => {
+        // Generate unique file name
+        const timestamp = Date.now();
+        const fileExt = file.name.split('.').pop();
+        const fileName = productId
+          ? `product-${productId}-${timestamp}.${fileExt}`
+          : `product-${timestamp}.${fileExt}`;
+
+        // Upload file to Supabase Storage
+        const { data, error } = await this.supabase.storage
+          .from(this.bucketName)
+          .upload(fileName, file, {
+            cacheControl: '3600',
+            upsert: false
+          });
+
+        if (error) {
+          throw new Error(`Failed to upload image: ${error.message}`);
+        }
+
+        // Return only the filename
+        return fileName;
+      })()
+    );
+  }
+
+  /**
+   * Get full public URL for a product image from its filename
+   * @param fileName - Image filename stored in database
+   * @returns Full public URL to the image
+   */
+  getImageUrl(fileName: string | null | undefined): string | null {
+    if (!fileName) return null;
+
+    const { data: { publicUrl } } = this.supabase.storage
+      .from(this.bucketName)
+      .getPublicUrl(fileName);
+
+    return publicUrl;
+  }
+
+  /**
+   * Delete product image from Supabase Storage
+   * @param fileName - Image filename to delete
+   * @returns Observable<boolean> indicating success
+   */
+  deleteProductImage(fileName: string): Observable<boolean> {
+    return from(
+      (async () => {
+        try {
+          if (!fileName) {
+            throw new Error('Invalid filename');
+          }
+
+          const { error } = await this.supabase.storage
+            .from(this.bucketName)
+            .remove([fileName]);
+
+          if (error) {
+            console.error('Failed to delete image:', error);
+            return false;
+          }
+
+          return true;
+        } catch (error) {
+          console.error('Error deleting image:', error);
+          return false;
+        }
+      })()
+    );
   }
 }

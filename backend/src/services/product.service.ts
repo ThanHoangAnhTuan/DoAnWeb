@@ -6,10 +6,11 @@ import { Product } from '../models/Product';
 const transformProduct = (dbProduct: any): Product => {
   if (!dbProduct) return dbProduct;
 
-  const { category_id, price, ...rest } = dbProduct;
+  const { category_id, image_url, price, ...rest } = dbProduct;
   return {
     ...rest,
     categoryId: category_id,
+    imageUrl: image_url,
     price: parseFloat(price),
   };
 };
@@ -42,7 +43,7 @@ export const getProductById = async (id: string) => {
 };
 
 export const createProduct = async (product: Product) => {
-  const { name, price, description, categoryId, stock } = product;
+  const { name, price, description, categoryId, stock, imageUrl } = product;
 
   // Validate that category exists
   const categoryCheck = await pool.query('SELECT id FROM categories WHERE id = $1', [categoryId]);
@@ -51,8 +52,8 @@ export const createProduct = async (product: Product) => {
   }
 
   const result = await pool.query(
-    'INSERT INTO products (name, price, description, category_id, stock) VALUES ($1, $2, $3, $4, $5) RETURNING *',
-    [name, price, description, categoryId, stock]
+    'INSERT INTO products (name, price, description, category_id, stock, image_url) VALUES ($1, $2, $3, $4, $5, $6) RETURNING *',
+    [name, price, description, categoryId, stock, imageUrl || null]
   );
   return transformProduct(result.rows[0]);
 };
@@ -73,6 +74,7 @@ export const updateProduct = async (id: string, product: Partial<Product>) => {
     description: 'description',
     categoryId: 'category_id',
     stock: 'stock',
+    imageUrl: 'image_url',
   };
 
   const updates: string[] = [];

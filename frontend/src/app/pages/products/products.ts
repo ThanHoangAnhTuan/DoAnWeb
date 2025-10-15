@@ -33,13 +33,17 @@ export class Products implements OnInit {
   loading = signal(false);
   showModal = signal(false);
   editingProduct = signal<Product | null>(null);
+  selectedImage = signal<File | null>(null);
+  imagePreview = signal<string | null>(null);
+  uploadingImage = signal(false);
 
   productForm = this.fb.group({
     name: ['', [Validators.required]],
     price: [0, [Validators.required, Validators.min(0)]],
     description: ['', [Validators.required]],
     categoryId: [0, [Validators.required]],
-    stock: [0, [Validators.required, Validators.min(0)]]
+    stock: [0, [Validators.required, Validators.min(0)]],
+    imageUrl: ['']
   });
 
   ngOnInit() {
@@ -77,41 +81,119 @@ export class Products implements OnInit {
   openCreateModal() {
     this.editingProduct.set(null);
     this.productForm.reset();
+    this.selectedImage.set(null);
+    this.imagePreview.set(null);
     this.showModal.set(true);
   }
 
   openEditModal(product: Product) {
     this.editingProduct.set(product);
     this.productForm.patchValue(product);
+    this.selectedImage.set(null);
+    // Get full URL for preview if filename exists
+    const imageUrl = product.imageUrl ? this.productService.getImageUrl(product.imageUrl) : null;
+    this.imagePreview.set(imageUrl);
     this.showModal.set(true);
   }
 
   closeModal() {
     this.showModal.set(false);
     this.productForm.reset();
+    this.selectedImage.set(null);
+    this.imagePreview.set(null);
   }
 
-  onSubmit() {
+  onImageSelected(event: Event) {
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files[0]) {
+      const file = input.files[0];
+
+      // Validate file type
+      if (!file.type.startsWith('image/')) {
+        alert('Please select an image file');
+        return;
+      }
+
+      // Validate file size (max 5MB)
+      if (file.size > 5 * 1024 * 1024) {
+        alert('Image size must be less than 5MB');
+        return;
+      }
+
+      this.selectedImage.set(file);
+
+      // Create preview
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        this.imagePreview.set(e.target?.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  }
+
+  removeImage() {
+    this.selectedImage.set(null);
+    this.imagePreview.set(null);
+    this.productForm.patchValue({ imageUrl: '' });
+  }
+
+  async onSubmit() {
     if (this.productForm.invalid) return;
 
-    const formValue = this.productForm.value as Product;
-    
     this.loading.set(true);
 
-    const operation = this.editingProduct()
-      ? this.productService.updateProduct(this.editingProduct()!.id!, formValue)
-      : this.productService.createProduct(formValue);
+    try {
+      let imageUrl = this.productForm.value.imageUrl || '';
 
-    operation.subscribe({
-      next: () => {
-        this.loadProducts();
-        this.closeModal();
-        this.loading.set(false);
-      },
-      error: () => {
-        this.loading.set(false);
+      // Upload image if a new one is selected
+      if (this.selectedImage()) {
+        this.uploadingImage.set(true);
+        const productId = this.editingProduct()?.id;
+
+        await new Promise<void>((resolve, reject) => {
+          this.productService.uploadProductImage(this.selectedImage()!, productId).subscribe({
+            next: (url) => {
+              imageUrl = url;
+              this.uploadingImage.set(false);
+              resolve();
+            },
+            error: (error) => {
+              this.uploadingImage.set(false);
+              console.error('Image upload failed:', error);
+              reject(error);
+            }
+          });
+        });
       }
-    });
+
+      // Prepare product data with image URL
+      const formValue = {
+        ...this.productForm.value,
+        imageUrl: imageUrl
+      } as Product;
+
+
+      // Create or update product
+      const operation = this.editingProduct()
+        ? this.productService.updateProduct(this.editingProduct()!.id!, formValue)
+        : this.productService.createProduct(formValue);
+
+      operation.subscribe({
+        next: () => {
+          this.loadProducts();
+          this.closeModal();
+          this.loading.set(false);
+        },
+        error: (error) => {
+          console.error('Product save failed:', error);
+          this.loading.set(false);
+        }
+      });
+    } catch (error) {
+      console.error('Error during submit:', error);
+      alert('Failed to upload image. Please try again.');
+      this.loading.set(false);
+    }
   }
 
   deleteProduct(id: number) {
@@ -144,5 +226,9 @@ export class Products implements OnInit {
 
   getCategoryName(categoryId: number): string {
     return this.categories().find(c => c.id === categoryId)?.name || 'Unknown';
+  }
+
+  getImageUrl(fileName: string | null | undefined): string | null {
+    return this.productService.getImageUrl(fileName);
   }
 }

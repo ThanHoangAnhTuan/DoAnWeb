@@ -7,6 +7,7 @@ export interface Product {
   description: string;
   categoryId: number;
   stock: number;
+  imageUrl?: string;
 }
 
 export interface ProductResponse {
