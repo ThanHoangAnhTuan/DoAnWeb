@@ -4,38 +4,32 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ProductService } from '../../services/product/product.service';
 import { CategoryService } from '../../services/category/category.service';
-import { AuthService } from '../../services/auth/auth.service';
+import { CartService } from '../../services/cart/cart.service';
 import { Product } from '../../models/product.model';
 import { Category } from '../../models/category.model';
-
-export interface CartItem {
-  product: Product;
-  quantity: number;
-}
+import { Navbar } from '../../components/navbar/navbar';
 
 @Component({
   selector: 'app-home',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, Navbar],
   templateUrl: './home.html',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class Home implements OnInit {
   private readonly productService = inject(ProductService);
   private readonly categoryService = inject(CategoryService);
-  private readonly authService = inject(AuthService);
+  private readonly cartService = inject(CartService);
   private readonly router = inject(Router);
 
   // State signals
   products = signal<Product[]>([]);
   categories = signal<Category[]>([]);
-  cart = signal<CartItem[]>(this.loadCartFromStorage());
   searchQuery = signal('');
   selectedCategoryId = signal<number>(0);
   loading = signal(false);
   selectedProduct = signal<Product | null>(null);
   currentPage = signal(1);
   totalPages = signal(1);
-  showCart = signal(false);
 
   // Computed values
   filteredProducts = computed(() => {
@@ -68,14 +62,6 @@ export class Home implements OnInit {
     return category ? category.name : 'All Products';
   });
 
-  cartTotal = computed(() => {
-    return this.cart().reduce((sum, item) => sum + (item.product.price * item.quantity), 0);
-  });
-
-  cartItemCount = computed(() => {
-    return this.cart().reduce((sum, item) => sum + item.quantity, 0);
-  });
-
   async ngOnInit() {
     await this.loadInitialData();
   }
@@ -90,15 +76,6 @@ export class Home implements OnInit {
     } finally {
       this.loading.set(false);
     }
-  }
-
-  private loadCartFromStorage(): CartItem[] {
-    const stored = localStorage.getItem('cart');
-    return stored ? JSON.parse(stored) : [];
-  }
-
-  private saveCartToStorage() {
-    localStorage.setItem('cart', JSON.stringify(this.cart()));
   }
 
   async loadProducts() {
@@ -129,43 +106,7 @@ export class Home implements OnInit {
   }
 
   addToCart(product: Product) {
-    const currentCart = this.cart();
-    const existingItem = currentCart.find(item => item.product.id === product.id);
-
-    if (existingItem) {
-      this.cart.set(
-        currentCart.map(item =>
-          item.product.id === product.id
-            ? { ...item, quantity: item.quantity + 1 }
-            : item
-        )
-      );
-    } else {
-      this.cart.set([...currentCart, { product, quantity: 1 }]);
-    }
-
-    this.saveCartToStorage();
-  }
-
-  removeFromCart(productId: number) {
-    this.cart.set(this.cart().filter(item => item.product.id !== productId));
-    this.saveCartToStorage();
-  }
-
-  updateQuantity(productId: number, quantity: number) {
-    if (quantity <= 0) {
-      this.removeFromCart(productId);
-      return;
-    }
-
-    this.cart.set(
-      this.cart().map(item =>
-        item.product.id === productId
-          ? { ...item, quantity }
-          : item
-      )
-    );
-    this.saveCartToStorage();
+    this.cartService.addToCart(product);
   }
 
   viewProductDetails(product: Product) {
@@ -174,17 +115,6 @@ export class Home implements OnInit {
 
   closeProductDetails() {
     this.selectedProduct.set(null);
-  }
-
-  toggleCart() {
-    this.showCart.update(value => !value);
-  }
-
-  checkout() {
-    if (this.cart().length === 0) return;
-
-    // Navigate to checkout page
-    this.router.navigate(['/checkout']);
   }
 
   getCategoryName(categoryId: number): string {

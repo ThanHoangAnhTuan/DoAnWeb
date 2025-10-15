@@ -1,0 +1,106 @@
+<nav class="navbar navbar-expand-lg">
+  <div class="container-fluid">
+    <a class="navbar-brand" routerLink="/">
+      <i class="bi bi-apple"></i> Apple Store
+    </a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-center">
+        @if (isAuthenticated()) {
+          <!-- Customer Links -->
+          @if (isCustomer()) {
+            <li class="nav-item">
+              <a class="nav-link" routerLink="/home" routerLinkActive="active">
+                Home
+              </a>
+            </li>
+          }
+
+          <!-- Employee Links -->
+          @if (isEmployee() || isAdmin()) {
+            <li class="nav-item">
+              <a class="nav-link" routerLink="/employee" routerLinkActive="active">
+                Products
+              </a>
+            </li>
+          }
+
+          <!-- Admin Links -->
+          @if (isAdmin()) {
+            <li class="nav-item">
+              <a class="nav-link" routerLink="/admin" routerLinkActive="active">
+                Admin
+              </a>
+            </li>
+          }
+
+          <!-- Cart Button - For logged in users -->
+          <li class="nav-item">
+            <a routerLink="/cart" class="nav-cart-btn">
+              <i class="bi bi-cart3"></i>
+            </a>
+          </li>
+
+          <!-- User Dropdown -->
+          <li class="nav-item dropdown">
+            <a
+              class="nav-link dropdown-toggle user-link"
+              href="#"
+              role="button"
+              data-bs-toggle="dropdown"
+            >
+              {{ currentUser()?.name }}
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li>
+                <span class="dropdown-item-text">
+                  <small class="text-muted">{{ currentUser()?.email }}</small>
+                </span>
+              </li>
+              <li><hr class="dropdown-divider" /></li>
+              <li>
+                <span class="dropdown-item-text">
+                  <small>
+                    <span class="badge bg-primary">{{ currentUser()?.role }}</span>
+                  </small>
+                </span>
+              </li>
+              <li><hr class="dropdown-divider" /></li>
+              <li>
+                <button class="dropdown-item text-danger" (click)="logout()">
+                  <i class="bi bi-box-arrow-right"></i> Logout
+                </button>
+              </li>
+            </ul>
+          </li>
+        } @else {
+          <!-- Cart Button - For guests -->
+          <li class="nav-item">
+            <a routerLink="/cart" class="nav-cart-btn">
+              <i class="bi bi-cart3"></i>
+            </a>
+          </li>
+
+          <!-- Guest Links -->
+          <li class="nav-item">
+            <a class="nav-link login-link" routerLink="/login" routerLinkActive="active">
+              Đăng nhập
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link register-link" routerLink="/register" routerLinkActive="active">
+              Đăng ký
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</nav>
