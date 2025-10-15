@@ -1,8 +1,8 @@
 import { Component, ChangeDetectionStrategy, signal, computed, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { CategoryService } from '../../../services/category/category.service';
-import { Category } from '../../../models/category.model';
+import { CategoryService } from '../../services/category/category.service';
+import { Category } from '../../models/category.model';
 
 @Component({
   selector: 'app-categories',

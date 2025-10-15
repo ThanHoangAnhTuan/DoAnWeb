@@ -9,6 +9,9 @@ package-lock.json
 .env
 .env.local
 .env.*.local
+environment.ts
+environment.development.ts
+environment.production.ts
 
 # Build output
 dist/

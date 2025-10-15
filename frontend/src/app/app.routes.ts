@@ -33,7 +33,22 @@ export const routes: Routes = [
     path: 'staff',
     canActivate: [authGuard, roleGuard],
     data: { roles: ['admin', 'staff'] },
-    loadComponent: () => import('./pages/staff/staff').then(m => m.Staff)
+    loadComponent: () => import('./pages/staff/staff').then(m => m.Staff),
+    children: [
+      {
+        path: '',
+        redirectTo: 'products',
+        pathMatch: 'full'
+      },
+      {
+        path: 'products',
+        loadComponent: () => import('./pages/products/products').then(m => m.Products)
+      },
+      {
+        path: 'categories',
+        loadComponent: () => import('./pages/categories/categories').then(m => m.Categories)
+      }
+    ]
   },
   {
     path: 'admin',
@@ -48,11 +63,15 @@ export const routes: Routes = [
       },
       {
         path: 'products',
-        loadComponent: () => import('./pages/admin/products/products').then(m => m.Products)
+        loadComponent: () => import('./pages/products/products').then(m => m.Products)
       },
       {
         path: 'categories',
-        loadComponent: () => import('./pages/admin/categories/categories').then(m => m.Categories)
+        loadComponent: () => import('./pages/categories/categories').then(m => m.Categories)
+      },
+      {
+        path: 'staff',
+        loadComponent: () => import('./pages/admin/staff/staff').then(m => m.Staff)
       }
     ]
   },
